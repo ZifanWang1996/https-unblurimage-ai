@@ -67,6 +67,22 @@ try {
       await page.locator('[data-tool-output][data-state="ready"]').waitFor();
       assert.equal(await page.locator('.drop [role="alert"]').count(),0);
       report.controls.push({name:mobile?'phone photo correction':'desktop photo correction',ok:true,detail:'File picker, correction, keyboard and pointer comparison, download and replacement'});
+      const sample = page.locator('[data-shipsite-example]');
+      const credit = page.locator('[data-shipsite-example-credit]');
+      await sample.click();
+      await result.waitFor({timeout:480000});
+      await credit.waitFor({state:'visible'});
+      assert.match(await credit.innerText(), /Bottles at a Bar.*Edwin Land.*CC BY 2\.0/s);
+      const [sampleDownload] = await Promise.all([page.waitForEvent('download'), link.click()]);
+      const sampleBytes = await readFile(await sampleDownload.path());
+      const sampleImage = await sharp(sampleBytes).metadata();
+      assert.deepEqual([sampleImage.format, sampleImage.width, sampleImage.height], ['jpeg', 1024, 701]);
+      assert(await credit.isVisible(), 'Sample credit must remain visible after export');
+      await photo.setInputFiles(file);
+      await page.locator('[data-tool-output][data-state="ready"]').waitFor();
+      assert.equal(await credit.count(), 0, 'Sample credit must not label a replacement photo');
+      report.controls.push({name:'licensed sample',ok:true,detail:'One-click correction, persistent credit and replacement'});
+      report.downloads.push({name:'sample JPEG',ok:true,type:'JPEG',bytes:sampleBytes.length});
       for (const route of ['/', '/pricing/', '/contact/', '/privacy/', '/terms/', '/refund/']) {
         await page.goto(new URL(route,origin).href);
         if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) report.overflow.push(`${route} @ ${mobile?390:1440}`);

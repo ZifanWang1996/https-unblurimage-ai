@@ -11,6 +11,7 @@ export function PhotoTool({ t }: { t: UiStrings }) {
   const job = useRef<AbortController | null>(null);
   const selection = useRef(0);
   const [photo, setPhoto] = useState<OpenPhoto>();
+  const [sampleSelected, setSampleSelected] = useState(false);
   const [result, setResult] = useState<{url:string; bytes:number}>();
   const [stage, setStage] = useState<CorrectionStage>();
   const [phase, setPhase] = useState<'idle'|'reading'|'working'>('idle');
@@ -34,34 +35,36 @@ export function PhotoTool({ t }: { t: UiStrings }) {
     return () => window.removeEventListener('pagehide', leave);
   }, []);
 
-  async function select(file?: File) {
+  async function select(file?: File | (() => Promise<File>), autoRun = false) {
     if (!file) return;
     const id = ++selection.current;
     job.current?.abort(); job.current = null;
     setPhase('reading'); setError(''); setNotice('');
     try {
-      const next = await openPhoto(file);
+      const next = await openPhoto(typeof file === 'function' ? await file() : file);
       if (id !== selection.current) { URL.revokeObjectURL(next.url); return; }
       finishReport('another');
-      setPhoto(next); setResult(undefined); setSplit(50);
+      setPhoto(next); setSampleSelected(autoRun); setResult(undefined); setSplit(50);
+      if (autoRun) await run(next);
     } catch (e) {
       if (id === selection.current) setError(t[e instanceof PhotoError ? e.code : 'decode']);
-    } finally { if (id === selection.current) setPhase('idle'); }
+    } finally { if (id === selection.current && !job.current) setPhase('idle'); }
   }
 
-  async function run() {
-    if (!photo) { pick.current?.focus(); return; }
-    if (phase !== 'idle' || job.current) return;
+  async function run(sample?: OpenPhoto) {
+    const source = sample ?? photo;
+    if (!source) { pick.current?.focus(); return; }
+    if ((!sample && phase !== 'idle') || job.current) return;
     finishReport('retry');
     const started = performance.now();
     const info = { tool: 'correct-photo', lane: 'device' };
-    const fmt = ({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' } as Record<string, string>)[photo.file.type];
+    const fmt = ({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' } as Record<string, string>)[source.file.type];
     track('task_start', info);
     let outcome = 'stopped';
     const controller = new AbortController(); job.current = controller;
     setStage(undefined); setError(''); setNotice(''); setPhase('working');
     try {
-      const blob = await runPhotoOperation(photo, controller.signal, setStage);
+      const blob = await runPhotoOperation(source, controller.signal, setStage);
       if (!controller.signal.aborted) {
         setResult({url: URL.createObjectURL(blob), bytes: blob.size});
         outcome = 'ok';
@@ -76,7 +79,7 @@ export function PhotoTool({ t }: { t: UiStrings }) {
     } finally {
       report.current = { ...info, ...(fmt ? { fmt } : {}), outcome,
         ...(outcome === 'error' ? { reason: 'processing_failed' } : {}),
-        ms: Math.round(performance.now() - started), megapixels: photo.width * photo.height / 1e6 };
+        ms: Math.round(performance.now() - started), megapixels: source.width * source.height / 1e6 };
       if (job.current === controller) { job.current = null; setPhase('idle'); }
     }
   }
@@ -92,13 +95,21 @@ export function PhotoTool({ t }: { t: UiStrings }) {
         {error && <p className="error" role="alert">{error}</p>}
       </div>
       {phase === 'idle' && result ? <a className="primary result-download" href={result.url} download="corrected-photo.jpg" onClick={() => { finishReport('download'); track('download', { tool: 'correct-photo', format: 'jpg' }); }}>{t.download}</a> :
-        <button className="primary" type="button" data-tool-primary aria-disabled={!photo || phase !== 'idle'} aria-busy={phase !== 'idle'} onClick={run}>{phase !== 'idle' ? status : photo ? t.correctPhoto : t.addPhoto}</button>}
+        <button className="primary" type="button" data-tool-primary aria-disabled={!photo || phase !== 'idle'} aria-busy={phase !== 'idle'} onClick={() => void run()}>{phase !== 'idle' ? status : photo ? t.correctPhoto : t.addPhoto}</button>}
       {phase === 'working' && <div className="working">
         <progress aria-label={t.progress} max={pixels?.total ?? 1} value={stage?.stage === 'encode' ? 1 : pixels?.done} />
         <p role="status">{pixels && t.blocks.replace('{done}', String(pixels.done)).replace('{total}', String(pixels.total))}{pixels?.remaining && ` — ${t.remaining.replace('{seconds}', String(pixels.remaining))}`}</p>
         <button className="quiet" type="button" onClick={() => {job.current?.abort(); setNotice(t.cancelled);}}>{t.cancel}</button>
       </div>}
-      {!photo && phase === 'idle' && <small>{t.correctionHint}</small>}
+      {!photo && phase === 'idle' && <>
+        <small>{t.correctionHint}</small>
+        <button className="quiet sample-action" type="button" data-shipsite-example onClick={() => void select(async () => {
+          const response = await fetch('/samples/bottles-at-a-bar.jpg');
+          if (!response.ok) throw new Error('sample fetch failed');
+          return new File([await response.blob()], 'bottles-at-a-bar.jpg', { type: 'image/jpeg' });
+        }, true)}>{t.trySample}</button>
+      </>}
+      {(sampleSelected || (!photo && phase === 'idle')) && <small data-shipsite-example-credit><a href="https://www.flickr.com/photos/edwinland/127085104/">{t.sampleTitle}</a>{t.sampleAuthor} <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>{t.sampleChanges}</small>}
       {notice && <small role="status">{notice}</small>}
       {result && <small>JPEG, {dimensions}, {result.bytes.toLocaleString()} B</small>}
     </div>
