@@ -72,7 +72,7 @@ try {
       await sample.click();
       await result.waitFor({timeout:480000});
       await credit.waitFor({state:'visible'});
-      assert.match(await credit.innerText(), /Bottles at a Bar.*Edwin Land.*CC BY 2\.0/s);
+      assert.match(await credit.innerText(), /“Bottles at a Bar”.*Edwin Land.*CC BY 2\.0/s);
       const [sampleDownload] = await Promise.all([page.waitForEvent('download'), link.click()]);
       const sampleBytes = await readFile(await sampleDownload.path());
       const sampleImage = await sharp(sampleBytes).metadata();

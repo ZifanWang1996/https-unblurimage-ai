@@ -31,10 +31,10 @@ const primary = {
   preparing: "Preparing photo",
   download: "Download image",
   correctPhoto: "Correct photo",
-  correctionHint: "Choose a photo, then select Correct photo. Download the JPEG after comparing.",
-  addPhoto: "Add a photo to correct",
+  correctionHint: "Choose a photo, then press Correct photo. Compare the result and download it as a JPEG.",
+  addPhoto: "Correct photo (choose a file first)",
   trySample: "Try a sample photo",
-  sampleTitle: "Bottles at a Bar",
+  sampleTitle: '“Bottles at a Bar”',
   sampleAuthor: " by Edwin Land,",
   sampleChanges: ". Correction is applied when you run the sample.",
   progress: "Photo correction progress",
@@ -87,3 +87,11 @@ export function formatPrice(amount: number, currency: string, language: string):
 export const chromeWords = { skip: 'Skip to content', menu: 'Menu', navigation: 'Main navigation' };
 
 export const contactWords = { email: 'Reply email', message: 'Message', sending: 'Sending message', send: 'Send message', sent: 'Your message was sent.', failure: 'Your message could not be sent. Please try again.' };
+
+export const batchStrings = {
+  title: 'Batch photos', choose: 'Choose at least two photos', start: 'Correct photos', working: 'Correcting photos',
+  cancel: 'Cancel', download: 'Export ZIP', packing: 'Preparing ZIP', preview: 'Corrected preview',
+  locked: 'Batch export requires an active subscription. You can still correct and download one photo at a time for free.',
+  limit: 'This set exceeds your batch allowance. Try a smaller set.',
+  failed: 'The batch could not be completed. Check that each file is a supported photo and try again.',
+};

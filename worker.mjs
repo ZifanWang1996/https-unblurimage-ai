@@ -1,3 +1,4 @@
+import { getPlan, batchExport } from "./backend/batch.mjs";
 import { storeEvent } from "./backend/events.mjs";
 import { storeContact } from "./backend/contact.mjs";
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
@@ -119,6 +120,8 @@ export default {
     const path = new URL(request.url).pathname;
     if (path === "/api/_site/contact") return storeContact(request, env);
     if (path === "/api/_site/events") return storeEvent(request, env);
+    if (path === "/api/pay/plan") return getPlan(request, env);
+    if (path === "/api/batch/export") return batchExport(request, env);
     if (path === '/api/auth/config' && request.method === 'GET') {
       return Response.json({ sign_in_ready: false }, { headers: { 'Cache-Control': 'no-store' } });
     }

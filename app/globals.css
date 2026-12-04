@@ -106,3 +106,18 @@
 @media(max-width:600px){.pricing .table-scroll{overflow-x:auto}.pricing table{min-width:520px;table-layout:auto}.pricing th[scope=row]{min-width:150px}}
 
 .sample-action{min-height:24px;justify-self:start;text-decoration:underline}
+
+/* Keep the empty comparison cue visible without shrinking the photo once loaded. */
+@media(max-width:540px){.tool .after[data-state=empty]{min-height:0}.tool .after[data-state=empty] .empty{min-height:0;padding:12px}.tool .after[data-state=empty] .empty svg{width:32px;height:32px}.tool .after[data-state=empty] .empty h2{margin-block:4px}.tool .after[data-state=empty] .empty p{margin:0}}
+
+.batch-tool { margin-block: 16px 32px; padding: 12px 20px; border-radius: 12px; background: #e8eef1; color: #183039; }
+.batch-tool summary { min-height: 44px; padding-block: 10px; cursor: pointer; font-weight: 650; }
+.batch-controls, .batch-result { display: grid; justify-items: start; gap: 12px; padding-block: 12px; }
+.batch-tool input { max-width: 100%; border: 1px solid #526972; border-radius: 6px; }
+.batch-tool input::file-selector-button { min-height: 44px; padding-inline: 12px; cursor: pointer; }
+.batch-tool progress { width: min(100%, 22rem); accent-color: #126070; }
+.batch-previews { display: flex; flex-wrap: wrap; gap: 8px; max-width: 100%; }
+.batch-previews button { min-height: 44px; max-width: 100%; overflow-wrap: anywhere; }
+.batch-previews button[aria-pressed='true'] { outline: 2px solid #126070; }
+.batch-result { min-width: 0; }
+.batch-result img { max-width: 100%; max-height: 360px; object-fit: contain; }

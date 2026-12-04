@@ -1,0 +1,12 @@
+CREATE TABLE accounts (id TEXT PRIMARY KEY, google_sub TEXT UNIQUE NOT NULL, email TEXT NOT NULL, created_at INTEGER NOT NULL);
+CREATE TABLE sessions (token_hash TEXT PRIMARY KEY, account_id TEXT NOT NULL REFERENCES accounts(id), expires_at INTEGER NOT NULL);
+CREATE INDEX sessions_account ON sessions(account_id);
+CREATE INDEX sessions_expiry ON sessions(expires_at);
+CREATE TABLE plans (account_id TEXT PRIMARY KEY REFERENCES accounts(id), provider_subscription_ref TEXT UNIQUE NOT NULL, provider_buyer_ref TEXT NOT NULL, tier TEXT NOT NULL CHECK(tier IN ('plus','pro')), interval TEXT NOT NULL, paid_from INTEGER NOT NULL, paid_until INTEGER NOT NULL, quota_anchor INTEGER NOT NULL, status TEXT NOT NULL, cancel_at_end INTEGER NOT NULL DEFAULT 0, provider_version TEXT);
+CREATE INDEX plans_buyer ON plans(provider_buyer_ref);
+CREATE INDEX plans_expiry ON plans(paid_until);
+CREATE TABLE batch_exports (account_id TEXT NOT NULL REFERENCES accounts(id), request_id TEXT NOT NULL, image_count INTEGER NOT NULL CHECK(image_count BETWEEN 2 AND 25), quota_start INTEGER NOT NULL, quota_end INTEGER NOT NULL, status TEXT NOT NULL CHECK(status IN ('reserved','confirmed','released')), expires_at INTEGER NOT NULL, finalized_at INTEGER, PRIMARY KEY(account_id,request_id));
+CREATE INDEX batch_window ON batch_exports(account_id,quota_start,status,expires_at);
+CREATE INDEX batch_expiry ON batch_exports(quota_end);
+CREATE TABLE rate_limit_windows (scope TEXT NOT NULL, subject_hash TEXT NOT NULL, window_start INTEGER NOT NULL, hits INTEGER NOT NULL, expires_at INTEGER NOT NULL, PRIMARY KEY(scope,subject_hash,window_start));
+CREATE INDEX rate_windows_expiry ON rate_limit_windows(expires_at);
