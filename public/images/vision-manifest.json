@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-04T13:54:30.360Z",
+  "assets": {
+    "/images/focus-camera-copy.png": {
+      "path": "/images/focus-camera-copy.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#363516",
+        "#a58956",
+        "#524b25",
+        "#d3b476",
+        "#46421d"
+      ],
+      "contentDescription": "A smiling person in round eyeglasses and a cream fleece jacket stands against a wall patterned with sunlight and leafy shadows.",
+      "subjectTags": [
+        "portrait",
+        "eyeglasses",
+        "smile",
+        "sunlight",
+        "shadows"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 94,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-04T13:54:30.360Z",
+      "sourceEtag": "e97956c71979d0739f954532efde63f7"
+    },
+    "/images/focus-edge.jpg": {
+      "path": "/images/focus-edge.jpg",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#231c17",
+        "#57352b",
+        "#3c2a25",
+        "#4b322b",
+        "#774c45"
+      ],
+      "contentDescription": "A tight crop shows one eye behind a dark eyeglass frame with a reddish lower rim, with part of the cheek and lips visible.",
+      "subjectTags": [
+        "eyeglasses",
+        "eye",
+        "close-up",
+        "portrait"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "none",
+      "qualityScore": 80,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-04T13:54:30.360Z",
+      "sourceEtag": "bb22339ea168c3f67318fe37fa923848"
+    },
+    "/images/movement-trails.jpg": {
+      "path": "/images/movement-trails.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#1a1613",
+        "#040408",
+        "#6b6c63",
+        "#535a55",
+        "#4b443a"
+      ],
+      "contentDescription": "A cyclist in an orange jacket, helmet, and backpack rides along a street at night, with motion blur and curved light trails across the frame.",
+      "subjectTags": [
+        "cycling",
+        "motion blur",
+        "light trails",
+        "night",
+        "street"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-04T13:54:30.360Z",
+      "sourceEtag": "9d1c73a282d0528ce51d73af9a348a6f"
+    },
+    "/images/photo-set.jpg": {
+      "path": "/images/photo-set.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#cac8c8",
+        "#d8d5d9",
+        "#b7b8b9",
+        "#e5e5e8",
+        "#a3887a"
+      ],
+      "contentDescription": "Hands in pink sleeves hold a black-and-white photograph of a smiling baby above a white table scattered with other prints.",
+      "subjectTags": [
+        "printed photos",
+        "hands",
+        "baby portrait",
+        "tabletop"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 92,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-04T13:54:30.360Z",
+      "sourceEtag": "bdb15a138543ba084d820ab82113ef2a"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-04T13:54:30.360Z"
+  }
+}

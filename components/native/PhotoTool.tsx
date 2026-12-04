@@ -1,0 +1,87 @@
+'use client';
+import { useEffect, useRef, useState } from 'react';
+import { photoOperation, runPhotoOperation } from '@/lib/capabilities';
+import { openPhoto, PhotoError, photoAccept, type OpenPhoto, type CorrectionStage } from '@/lib/photo-correction';
+import type { UiStrings } from '@/lib/ui-strings';
+
+export function PhotoTool({ t }: { t: UiStrings }) {
+  const input = useRef<HTMLInputElement>(null);
+  const pick = useRef<HTMLButtonElement>(null);
+  const job = useRef<AbortController | null>(null);
+  const selection = useRef(0);
+  const [photo, setPhoto] = useState<OpenPhoto>();
+  const [result, setResult] = useState<{url:string; bytes:number}>();
+  const [stage, setStage] = useState<CorrectionStage>();
+  const [phase, setPhase] = useState<'idle'|'reading'|'working'>('idle');
+  const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
+  const [drag, setDrag] = useState(false);
+  const [split, setSplit] = useState(50);
+  useEffect(() => () => { if (photo) URL.revokeObjectURL(photo.url); }, [photo]);
+  useEffect(() => () => { if (result) URL.revokeObjectURL(result.url); }, [result]);
+  useEffect(() => () => { selection.current++; job.current?.abort(); }, []);
+
+  async function select(file?: File) {
+    if (!file) return;
+    const id = ++selection.current;
+    job.current?.abort(); job.current = null;
+    setPhase('reading'); setError(''); setNotice('');
+    try {
+      const next = await openPhoto(file);
+      if (id !== selection.current) { URL.revokeObjectURL(next.url); return; }
+      setPhoto(next); setResult(undefined); setSplit(50);
+    } catch (e) {
+      if (id === selection.current) setError(t[e instanceof PhotoError ? e.code : 'decode']);
+    } finally { if (id === selection.current) setPhase('idle'); }
+  }
+
+  async function run() {
+    if (!photo) { pick.current?.focus(); return; }
+    if (phase !== 'idle' || job.current) return;
+    const controller = new AbortController(); job.current = controller;
+    setStage(undefined); setError(''); setNotice(''); setPhase('working');
+    try {
+      const blob = await runPhotoOperation(photo, controller.signal, setStage);
+      if (!controller.signal.aborted) setResult({url: URL.createObjectURL(blob), bytes: blob.size});
+    } catch { if (!controller.signal.aborted) setError(t.process); }
+    finally { if (job.current === controller) { job.current = null; setPhase('idle'); } }
+  }
+  const dimensions = photo ? `${photo.width} × ${photo.height} px` : '';
+  const pixels = stage?.stage === 'pixels' ? stage : undefined;
+  const status = phase === 'reading' ? t.reading : stage?.stage === 'encode' ? t.encoding : pixels ? t.correcting : t.preparing;
+  return <section className="bench" id="tool" aria-label={t.correction} data-tool="correct-photo" data-tool-id="correct-photo" data-capability={photoOperation} data-operation={photoOperation}>
+    <div className="dock">
+      <div className={`drop${drag ? ' drag-over' : ''}`} onDragOver={e => { e.preventDefault(); setDrag(true); }} onDragLeave={e => {if (!e.currentTarget.contains(e.relatedTarget as Node)) setDrag(false);}} onDrop={e => {e.preventDefault(); setDrag(false); void select(e.dataTransfer.files[0]);}}>
+        <button ref={pick} className="pick" type="button" onClick={() => input.current?.click()}>{photo ? t.replacePhoto : t.choosePhoto}</button>
+        <input ref={input} id="photo" name="photo" data-tool-input="photo" type="file" aria-label={t.choosePhoto} accept={photoAccept} hidden onChange={e => {void select(e.currentTarget.files?.[0]); e.currentTarget.value = '';}} />
+        <small>{photo ? photo.file.name : t.formats}</small>
+        {error && <p className="error" role="alert">{error}</p>}
+      </div>
+      {phase === 'idle' && result ? <a className="primary result-download" href={result.url} download="corrected-photo.jpg">{t.download}</a> :
+        <button className="primary" type="button" data-tool-primary aria-disabled={!photo || phase !== 'idle'} aria-busy={phase !== 'idle'} onClick={run}>{phase !== 'idle' ? status : photo ? t.correctPhoto : t.addPhoto}</button>}
+      {phase === 'working' && <div className="working">
+        <progress aria-label={t.progress} max={pixels?.total ?? 1} value={stage?.stage === 'encode' ? 1 : pixels?.done} />
+        <p role="status">{pixels && t.blocks.replace('{done}', String(pixels.done)).replace('{total}', String(pixels.total))}{pixels?.remaining && ` — ${t.remaining.replace('{seconds}', String(pixels.remaining))}`}</p>
+        <button className="quiet" type="button" onClick={() => {job.current?.abort(); setNotice(t.cancelled);}}>{t.cancel}</button>
+      </div>}
+      {notice && <small role="status">{notice}</small>}
+      {result && <small>JPEG, {dimensions}, {result.bytes.toLocaleString()} B</small>}
+    </div>
+    <div className="after" data-tool-output data-state={result ? 'success' : phase === 'working' ? 'working' : photo ? 'ready' : 'empty'}>
+      {photo ? <figure className="image">
+        <div className="plate" style={{ '--photo-ratio': photo.width / photo.height } as React.CSSProperties}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={photo.url} alt={t.original} />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {result && <img className="corrected-layer" src={result.url} alt={t.corrected} style={{ clipPath: `inset(0 0 0 ${split}%)` }} />}
+          {result && <span className="split-line" aria-hidden="true" style={{ left: `${split}%` }} />}
+        </div>
+        <figcaption><span>{t.original}{result ? ` / ${t.corrected}` : ''}</span><span>{dimensions}</span></figcaption>
+        {result && <div className="split"><input id="compare" data-compare type="range" aria-label={t.comparison} min={0} max={100} value={split} onChange={e => setSplit(e.currentTarget.valueAsNumber)} /><output htmlFor="compare">{split}%</output></div>}
+      </figure> : <div className="empty">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M9 12h19l-8 8v22h22V23l-8 8V12h21v32L44 55H9z" /></svg>
+        <h2>{t.emptyTitle}</h2><p>{t.emptyHint}</p>
+      </div>}
+    </div>
+  </section>;
+}
