@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { photoOperation, runPhotoOperation } from '@/lib/capabilities';
 import { openPhoto, PhotoError, photoAccept, type OpenPhoto, type CorrectionStage } from '@/lib/photo-correction';
+import { track } from '@/lib/site-events';
 import type { UiStrings } from '@/lib/ui-strings';
 
 export function PhotoTool({ t }: { t: UiStrings }) {
@@ -21,6 +22,18 @@ export function PhotoTool({ t }: { t: UiStrings }) {
   useEffect(() => () => { if (result) URL.revokeObjectURL(result.url); }, [result]);
   useEffect(() => () => { selection.current++; job.current?.abort(); }, []);
 
+  const report = useRef<Record<string, string | number> | undefined>(undefined);
+  function finishReport(next: string) {
+    if (!report.current) return;
+    track('tool_job', { ...report.current, next }, next === 'leave');
+    report.current = undefined;
+  }
+  useEffect(() => {
+    const leave = () => finishReport('leave');
+    window.addEventListener('pagehide', leave);
+    return () => window.removeEventListener('pagehide', leave);
+  }, []);
+
   async function select(file?: File) {
     if (!file) return;
     const id = ++selection.current;
@@ -29,6 +42,7 @@ export function PhotoTool({ t }: { t: UiStrings }) {
     try {
       const next = await openPhoto(file);
       if (id !== selection.current) { URL.revokeObjectURL(next.url); return; }
+      finishReport('another');
       setPhoto(next); setResult(undefined); setSplit(50);
     } catch (e) {
       if (id === selection.current) setError(t[e instanceof PhotoError ? e.code : 'decode']);
@@ -38,13 +52,33 @@ export function PhotoTool({ t }: { t: UiStrings }) {
   async function run() {
     if (!photo) { pick.current?.focus(); return; }
     if (phase !== 'idle' || job.current) return;
+    finishReport('retry');
+    const started = performance.now();
+    const info = { tool: 'correct-photo', lane: 'device' };
+    const fmt = ({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' } as Record<string, string>)[photo.file.type];
+    track('task_start', info);
+    let outcome = 'stopped';
     const controller = new AbortController(); job.current = controller;
     setStage(undefined); setError(''); setNotice(''); setPhase('working');
     try {
       const blob = await runPhotoOperation(photo, controller.signal, setStage);
-      if (!controller.signal.aborted) setResult({url: URL.createObjectURL(blob), bytes: blob.size});
-    } catch { if (!controller.signal.aborted) setError(t.process); }
-    finally { if (job.current === controller) { job.current = null; setPhase('idle'); } }
+      if (!controller.signal.aborted) {
+        setResult({url: URL.createObjectURL(blob), bytes: blob.size});
+        outcome = 'ok';
+        track('task_complete', info);
+      }
+    } catch {
+      if (!controller.signal.aborted) {
+        setError(t.process);
+        outcome = 'error';
+        track('task_error', { ...info, reason: 'processing_failed' });
+      }
+    } finally {
+      report.current = { ...info, ...(fmt ? { fmt } : {}), outcome,
+        ...(outcome === 'error' ? { reason: 'processing_failed' } : {}),
+        ms: Math.round(performance.now() - started), megapixels: photo.width * photo.height / 1e6 };
+      if (job.current === controller) { job.current = null; setPhase('idle'); }
+    }
   }
   const dimensions = photo ? `${photo.width} × ${photo.height} px` : '';
   const pixels = stage?.stage === 'pixels' ? stage : undefined;
@@ -57,13 +91,14 @@ export function PhotoTool({ t }: { t: UiStrings }) {
         <small>{photo ? photo.file.name : t.formats}</small>
         {error && <p className="error" role="alert">{error}</p>}
       </div>
-      {phase === 'idle' && result ? <a className="primary result-download" href={result.url} download="corrected-photo.jpg">{t.download}</a> :
+      {phase === 'idle' && result ? <a className="primary result-download" href={result.url} download="corrected-photo.jpg" onClick={() => { finishReport('download'); track('download', { tool: 'correct-photo', format: 'jpg' }); }}>{t.download}</a> :
         <button className="primary" type="button" data-tool-primary aria-disabled={!photo || phase !== 'idle'} aria-busy={phase !== 'idle'} onClick={run}>{phase !== 'idle' ? status : photo ? t.correctPhoto : t.addPhoto}</button>}
       {phase === 'working' && <div className="working">
         <progress aria-label={t.progress} max={pixels?.total ?? 1} value={stage?.stage === 'encode' ? 1 : pixels?.done} />
         <p role="status">{pixels && t.blocks.replace('{done}', String(pixels.done)).replace('{total}', String(pixels.total))}{pixels?.remaining && ` — ${t.remaining.replace('{seconds}', String(pixels.remaining))}`}</p>
         <button className="quiet" type="button" onClick={() => {job.current?.abort(); setNotice(t.cancelled);}}>{t.cancel}</button>
       </div>}
+      {!photo && phase === 'idle' && <small>{t.correctionHint}</small>}
       {notice && <small role="status">{notice}</small>}
       {result && <small>JPEG, {dimensions}, {result.bytes.toLocaleString()} B</small>}
     </div>

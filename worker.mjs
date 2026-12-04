@@ -1,3 +1,4 @@
+import { storeEvent } from "./backend/events.mjs";
 import { storeContact } from "./backend/contact.mjs";
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
@@ -117,6 +118,7 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const path = new URL(request.url).pathname;
     if (path === "/api/_site/contact") return storeContact(request, env);
+    if (path === "/api/_site/events") return storeEvent(request, env);
     if (path === '/api/auth/config' && request.method === 'GET') {
       return Response.json({ sign_in_ready: false }, { headers: { 'Cache-Control': 'no-store' } });
     }

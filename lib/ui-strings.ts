@@ -31,6 +31,7 @@ const primary = {
   preparing: "Preparing photo",
   download: "Download image",
   correctPhoto: "Correct photo",
+  correctionHint: "Choose a photo, then select Correct photo. Download the JPEG after comparing.",
   addPhoto: "Add a photo to correct",
   progress: "Photo correction progress",
   blocks: "{done} of {total} blocks",

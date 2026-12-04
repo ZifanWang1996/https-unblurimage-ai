@@ -163,7 +163,7 @@
       "title": "Https Unblurimage AI | Refunds and Cancellation",
       "description": "Find out how to stop a subscription renewal or ask the owner to review a charge.",
       "index": false,
-      "canonical": "/https://site.example/refund/",
+      "canonical": "/refund/",
       "navLabel": "Https Unblurimage AI | Refunds and Cancellation",
       "routeArchetype": "legal",
       "indexPolicy": "noindex",
