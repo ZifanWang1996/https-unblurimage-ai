@@ -1,4 +1,4 @@
-import SiteEvents from "@/components/SiteEvents";
+import { SiteEvents } from "@/components/SiteEvents";
 import type { Route, SiteConfig, SiteLocale } from "../lib/site-config";
 import { absoluteSiteUrl, hreflangAlternates, isPreviewDeployment, localeNav, localeNavGroups, localeNavMore, normalizeRoutePath, ogLocaleFor } from "../lib/site-config";
 import type { PageContent } from "../lib/content";

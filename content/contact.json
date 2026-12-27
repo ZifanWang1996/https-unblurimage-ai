@@ -1,5 +1,5 @@
 {
-  "title": "Https Unblurimage AI | Contact Support — Photo tool support",
+  "title": "Photo Sharpener | Contact Support — Photo tool support",
   "description": "Report a photo correction, export, or billing issue and find out what to include so the owner can investigate.",
   "h1": "Contact support",
   "heroText": "Send a message using the form on this page. Use an email address you can check so the owner can reply or ask for details.",
@@ -33,7 +33,7 @@
     "url": "https://site.example/contact/",
     "publisher": {
       "@type": "Organization",
-      "name": "Https Unblurimage AI"
+      "name": "Photo Sharpener"
     }
   }
 }

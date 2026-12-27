@@ -1,19 +1,19 @@
 {
-  "title": "Unblur Image | Https Unblurimage AI",
+  "title": "Sharpen a Photo | Photo Sharpener",
   "description": "Compare your blurry photo with a locally processed version, then save it at its original size without an account or watermark.",
-  "brandName": "Https Unblurimage AI",
-  "domain": "https-unblurimage-ai.shipsite-preview.dev",
+  "brandName": "Photo Sharpener",
+  "domain": "localhost",
   "language": "en",
   "locales": [],
   "routes": [
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Https Unblurimage AI | Unblur free (not https://unblurimage.ai/)",
-      "description": "Https Unblurimage AI helps correct mild focus blur for free. Compare the result with your original and save the version you prefer.",
+      "title": "Photo Sharpener | Sharpen slightly out-of-focus photos",
+      "description": "Sharpen a slightly out-of-focus photo in your browser for free. Compare the result with the original and download a JPEG.",
       "index": true,
       "canonical": "/",
-      "navLabel": "Unblur Image",
+      "navLabel": "Sharpen a Photo",
       "role": "home",
       "routeArchetype": "home_tool",
       "indexPolicy": "index",
@@ -47,7 +47,7 @@
     {
       "path": "/pricing/",
       "contentKey": "pricing",
-      "title": "Https Unblurimage AI | Unblur image pricing",
+      "title": "Photo Sharpener | Photo sharpening plans",
       "description": "Compare Free, Plus and Pro for occasional photo correction or repeat batch work.",
       "index": true,
       "canonical": "/pricing/",
@@ -76,7 +76,7 @@
     {
       "path": "/contact/",
       "contentKey": "contact",
-      "title": "Https Unblurimage AI | Contact Support — Photo tool support",
+      "title": "Photo Sharpener | Contact Support — Photo tool support",
       "description": "Report a photo correction, export, or billing issue and find out what to include so the owner can investigate.",
       "index": false,
       "canonical": "/contact/",
@@ -104,7 +104,7 @@
     {
       "path": "/privacy/",
       "contentKey": "privacy",
-      "title": "Https Unblurimage AI | Privacy Policy — Photo tool privacy",
+      "title": "Photo Sharpener | Privacy Policy — Photo tool privacy",
       "description": "Read where photo correction happens and how information you provide for support or billing is used.",
       "index": false,
       "canonical": "/privacy/",
@@ -132,7 +132,7 @@
     {
       "path": "/terms/",
       "contentKey": "terms",
-      "title": "Https Unblurimage AI | Terms of Use — Photo tool terms",
+      "title": "Photo Sharpener | Terms of Use — Photo tool terms",
       "description": "Read the rules for using the photo tool and what to check before using a corrected photo.",
       "index": false,
       "canonical": "/terms/",
@@ -160,11 +160,11 @@
     {
       "path": "/refund/",
       "contentKey": "refund",
-      "title": "Https Unblurimage AI | Refunds and Cancellation",
+      "title": "Photo Sharpener | Refunds and Cancellation",
       "description": "Find out how to stop a subscription renewal or ask the owner to review a charge.",
       "index": false,
       "canonical": "/refund/",
-      "navLabel": "Https Unblurimage AI | Refunds and Cancellation",
+      "navLabel": "Photo Sharpener | Refunds and Cancellation",
       "routeArchetype": "legal",
       "indexPolicy": "noindex",
       "routeCompositionRequired": true,
@@ -191,7 +191,7 @@
       "href": "/pricing/"
     },
     {
-      "label": "Unblur an image",
+      "label": "Sharpen a photo",
       "href": "/"
     }
   ],
@@ -976,7 +976,7 @@
       "title": "Photo correction",
       "links": [
         {
-          "label": "Unblur an image",
+          "label": "Sharpen a photo",
           "href": "/"
         },
         {
@@ -1007,12 +1007,14 @@
       ]
     }
   ],
-  "footerNote": "Independent of unblurimage.ai.",
+  "footerNote": "Photos are processed on your device.",
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
       "own_domain",
-      "google_sign_in"
-    ]
+      "google_sign_in",
+      "live_payment_keys"
+    ],
+    "reviewPricing": true
   }
 }

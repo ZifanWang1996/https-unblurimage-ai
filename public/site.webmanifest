@@ -1,6 +1,6 @@
 {
-  "name": "Https Unblurimage AI",
-  "short_name": "Https Unblurimage AI",
+  "name": "Photo Sharpener",
+  "short_name": "Photo Sharpener",
   "description": "Compare your blurry photo with a locally processed version, then save it at its original size without an account or watermark.",
   "start_url": "/",
   "display": "browser",

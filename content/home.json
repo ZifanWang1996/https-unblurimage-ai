@@ -1,8 +1,8 @@
 {
-  "title": "Https Unblurimage AI | Unblur free (not https://unblurimage.ai/)",
-  "description": "Https Unblurimage AI helps correct mild focus blur for free. Compare the result with your original and save the version you prefer.",
-  "h1": "Unblur an image without https://unblurimage.ai/",
-  "heroText": "Https Unblurimage AI corrects a slightly out-of-focus photo in your browser. Try one photo at a time for free, without an account or uploading your photo.",
+  "title": "Photo Sharpener | Sharpen slightly out-of-focus photos",
+  "description": "Sharpen a slightly out-of-focus photo in your browser for free. Compare the result with the original and download a JPEG.",
+  "h1": "Sharpen a slightly out-of-focus photo",
+  "heroText": "Free, on-device sharpening for mild blur. No upload or account needed.",
   "ctas": [
     {
       "label": "Choose a photo",
@@ -136,7 +136,7 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": "Https Unblurimage AI",
+        "name": "Photo Sharpener",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Web browser",
         "url": "https://site.example/",

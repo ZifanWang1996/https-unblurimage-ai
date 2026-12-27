@@ -1,5 +1,5 @@
 {
-  "title": "Https Unblurimage AI | Unblur image pricing",
+  "title": "Photo Sharpener | Photo sharpening plans",
   "description": "Compare Free, Plus and Pro for occasional photo correction or repeat batch work.",
   "h1": "Photo correction plans",
   "heroText": "For the occasional photo or the sets you edit every week.",
@@ -139,7 +139,7 @@
     "@graph": [
       {
         "@type": "Product",
-        "name": "Https Unblurimage AI",
+        "name": "Photo Sharpener",
         "description": "Photo correction with optional batch plans.",
         "url": "https://site.example/pricing/"
       },

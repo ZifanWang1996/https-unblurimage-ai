@@ -89,7 +89,7 @@ export function PhotoTool({ t }: { t: UiStrings }) {
   return <section className="bench" id="tool" aria-label={t.correction} data-tool="correct-photo" data-tool-id="correct-photo" data-capability={photoOperation} data-operation={photoOperation}>
     <div className="dock">
       <div className={`drop${drag ? ' drag-over' : ''}`} onDragOver={e => { e.preventDefault(); setDrag(true); }} onDragLeave={e => {if (!e.currentTarget.contains(e.relatedTarget as Node)) setDrag(false);}} onDrop={e => {e.preventDefault(); setDrag(false); void select(e.dataTransfer.files[0]);}}>
-        <button ref={pick} className="pick" type="button" onClick={() => input.current?.click()}>{photo ? t.replacePhoto : t.choosePhoto}</button>
+        <button ref={pick} className={!photo ? "primary" : "pick"} type="button" onClick={() => input.current?.click()}>{photo ? t.replacePhoto : t.choosePhoto}</button>
         <input ref={input} id="photo" name="photo" data-tool-input="photo" type="file" aria-label={t.choosePhoto} accept={photoAccept} hidden onChange={e => {void select(e.currentTarget.files?.[0]); e.currentTarget.value = '';}} />
         <small>{photo ? photo.file.name : t.formats}</small>
         {error && <p className="error" role="alert">{error}</p>}
@@ -124,10 +124,40 @@ export function PhotoTool({ t }: { t: UiStrings }) {
         </div>
         <figcaption><span>{t.original}{result ? ` / ${t.corrected}` : ''}</span><span>{dimensions}</span></figcaption>
         {result && <div className="split"><input id="compare" data-compare type="range" aria-label={t.comparison} min={0} max={100} value={split} onChange={e => setSplit(e.currentTarget.valueAsNumber)} /><output htmlFor="compare">{split}%</output></div>}
-      </figure> : <div className="empty">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M9 12h19l-8 8v22h22V23l-8 8V12h21v32L44 55H9z" /></svg>
-        <h2>{t.emptyTitle}</h2><p>{t.emptyHint}</p>
-      </div>}
+      </figure> : <SampleComparison />}
     </div>
   </section>;
+}
+
+function SampleComparison() {
+  const [url, setUrl] = useState('');
+  const [failed, setFailed] = useState(false);
+  const [position, move] = useState(50);
+  useEffect(() => {
+    const controller = new AbortController();
+    const {signal} = controller;
+    let result = '';
+    async function prepare() {
+      const response = await fetch('/samples/bottles-at-a-bar.jpg', {signal});
+      if (!response.ok) throw new Error('Sample unavailable');
+      const photo = await openPhoto(new File([await response.blob()], 'bottles.jpg', {type:'image/jpeg'}));
+      try {
+        const blob = await runPhotoOperation(photo, signal, () => {});
+        if (!signal.aborted) setUrl(result = URL.createObjectURL(blob));
+      } finally { URL.revokeObjectURL(photo.url); }
+    }
+    prepare().catch(() => { if (!signal.aborted) setFailed(true); });
+    return () => { controller.abort(); if (result) URL.revokeObjectURL(result); };
+  }, []);
+  return <figure className="image" data-example-comparison>
+    <div className="plate" style={{'--photo-ratio':1024/701} as React.CSSProperties}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/samples/bottles-at-a-bar.jpg" alt="Bottles at a Bar, original" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {url && <img className="corrected-layer" src={url} alt="Bottles at a Bar, sharpened" style={{clipPath:`inset(0 0 0 ${position}%)`}} />}
+      {url && <span className="split-line" aria-hidden="true" style={{left:`${position}%`}} />}
+    </div>
+    <figcaption><span>Original</span><span>{url ? 'Sharpened' : failed ? 'Check your connection and try the sample again.' : 'Sharpening…'}</span></figcaption>
+    {url && <div className="split"><input type="range" aria-label="Compare sample" value={position} onChange={e=>move(e.currentTarget.valueAsNumber)} /><output>{position}%</output></div>}
+  </figure>;
 }
