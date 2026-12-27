@@ -1,0 +1,16 @@
+{
+  "name": "Https Unblurimage AI",
+  "short_name": "Https Unblurimage AI",
+  "description": "Compare your blurry photo with a locally processed version, then save it at its original size without an account or watermark.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f2f4f2",
+  "theme_color": "#f2f4f2",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

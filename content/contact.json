@@ -1,0 +1,39 @@
+{
+  "title": "Https Unblurimage AI | Contact Support — Photo tool support",
+  "description": "Report a photo correction, export, or billing issue and find out what to include so the owner can investigate.",
+  "h1": "Contact support",
+  "heroText": "Send a message using the form on this page. Use an email address you can check so the owner can reply or ask for details.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "photo-issues",
+      "title": "Photo and export issues",
+      "body": "If soft focus remains or you see image artifacts, describe what you expected and what changed. For a failed download, include your browser, file format, and whether it was a single photo or a batch ZIP."
+    },
+    {
+      "id": "billing-questions",
+      "title": "Subscriptions and billing",
+      "body": "Include the purchase email, charge date, and what looks wrong compared with the [plan details](/pricing/). For money back on a charge, see [what to include in a refund request](/refund/)."
+    },
+    {
+      "id": "other-requests",
+      "title": "Other requests",
+      "body": "For a feature suggestion, describe the job you could not finish; for a privacy request, describe the record you want to ask about. Support cannot retrieve photos from your device."
+    },
+    {
+      "id": "operator",
+      "title": "Who reads your message",
+      "body": "This is an independent site run by its owner."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact support",
+    "url": "https://site.example/contact/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Https Unblurimage AI"
+    }
+  }
+}

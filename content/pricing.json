@@ -1,0 +1,185 @@
+{
+  "title": "Https Unblurimage AI | Unblur image pricing",
+  "description": "Compare Free, Plus and Pro for occasional photo correction or repeat batch work.",
+  "h1": "Photo correction plans",
+  "heroText": "For the occasional photo or the sets you edit every week.",
+  "ctas": [
+    {
+      "label": "Correct a photo",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Choose a plan",
+      "body": "Single-photo editing is available now. Batch subscriptions are not available for purchase.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. Save without a watermark. No account needed."
+        },
+        {
+          "title": "Plus",
+          "body": "$5.99 a month."
+        },
+        {
+          "title": "Plus",
+          "body": "$4.99 per month equivalent. Billed $59.90 a year."
+        },
+        {
+          "title": "Pro",
+          "body": "$9.99 a month."
+        },
+        {
+          "title": "Pro",
+          "body": "$8.33 per month equivalent. Billed $99.90 a year."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Compare workflows",
+      "body": "Monthly and yearly billing offer the same features and limits within each plan; all plans correct mild defocus on your device.",
+      "table": {
+        "caption": "What changes by plan",
+        "columns": [
+          "Workflow",
+          "Free",
+          "Plus",
+          "Pro"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "How you save",
+              "Individual download",
+              "Full-size results in one ZIP",
+              "Full-size results in one ZIP"
+            ],
+            "recordKey": "how-you-save",
+            "observedAt": "2026-12-04T10:07:18.526Z"
+          },
+          {
+            "cells": [
+              "Best fit",
+              "An occasional photo",
+              "Regular album or product sets",
+              "Frequent sets with repeat settings"
+            ],
+            "recordKey": "best-fit",
+            "observedAt": "2026-12-04T10:07:18.526Z"
+          },
+          {
+            "cells": [
+              "Images per job",
+              "1",
+              "10",
+              "25"
+            ],
+            "recordKey": "images-per-job",
+            "observedAt": "2026-12-04T10:07:18.526Z"
+          },
+          {
+            "cells": [
+              "Monthly batch exports",
+              "Not included",
+              "100 photos",
+              "500 photos"
+            ],
+            "recordKey": "monthly-batch-exports",
+            "observedAt": "2026-12-04T10:07:18.526Z"
+          },
+          {
+            "cells": [
+              "Saved presets",
+              "Not included",
+              "Not included",
+              "5"
+            ],
+            "recordKey": "saved-presets",
+            "observedAt": "2026-12-04T10:07:18.526Z"
+          }
+        ],
+        "lastCheckedAt": "2026-12-04"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Yearly billing saves about 17% compared with paying monthly for twelve months."
+    },
+    {
+      "id": "trust",
+      "title": "Independent site",
+      "body": "This is an independent site run by its owner."
+    }
+  ],
+  "faq": [
+    {
+      "question": "When would I be charged?",
+      "answer": "A subscription bills at the start of the selected term and renews on the same monthly or yearly schedule unless you cancel. Prices are in US dollars."
+    },
+    {
+      "question": "What counts toward the monthly allowance?",
+      "answer": "Only photos successfully exported in a batch count. The allowance resets monthly based on your subscription start date, including on yearly plans."
+    },
+    {
+      "question": "What happens if I cancel?",
+      "answer": "Cancelling stops the next renewal. You keep access through the end of the paid term. See the [terms of use](/terms/) for subscription details."
+    },
+    {
+      "question": "Does cancelling refund a payment?",
+      "answer": "No. Cancelling renewal does not automatically refund a payment already made. See the [refund terms](/terms/#refund) or use the [support form](/contact/) to ask about a charge."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "name": "Https Unblurimage AI",
+        "description": "Photo correction with optional batch plans.",
+        "url": "https://site.example/pricing/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "When would I be charged?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A subscription bills at the start of the selected term and renews on the same monthly or yearly schedule unless you cancel. Prices are in US dollars."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What counts toward the monthly allowance?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only photos successfully exported in a batch count. The allowance resets monthly based on your subscription start date, including on yearly plans."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if I cancel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cancelling stops the next renewal. You keep access through the end of the paid term. See the terms of use for subscription details."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does cancelling refund a payment?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Cancelling renewal does not automatically refund a payment already made. See the refund terms or use the support form to ask about a charge."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

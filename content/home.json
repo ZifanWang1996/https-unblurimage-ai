@@ -1,0 +1,188 @@
+{
+  "title": "Https Unblurimage AI | Unblur free (not https://unblurimage.ai/)",
+  "description": "Https Unblurimage AI helps correct mild focus blur for free. Compare the result with your original and save the version you prefer.",
+  "h1": "Unblur an image without https://unblurimage.ai/",
+  "heroText": "Https Unblurimage AI corrects a slightly out-of-focus photo in your browser. Try one photo at a time for free, without an account or uploading your photo.",
+  "ctas": [
+    {
+      "label": "Choose a photo",
+      "href": "/#tool",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Start with your photo",
+      "body": "Choose a JPG, PNG or WebP up to 24 MiB and 24 megapixels, with neither edge longer than 16,384 pixels. If you’re not sure what format you have, check the filename against [MDN’s image format guide](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types).",
+      "items": [
+        {
+          "title": "Find the camera copy",
+          "body": "If you have both the camera photo and a copy from a chat, start with the camera photo. Compression can leave blocky patches around type and fine patterns."
+        },
+        {
+          "title": "If your file is rejected",
+          "body": "For HEIC or RAW, save a separate JPEG in your photo app. If the image exceeds the size limits, save a smaller copy. Renaming the extension won’t convert it."
+        },
+        {
+          "title": "While it works",
+          "body": "Leave the tab open while the progress bar advances. You can cancel the correction without losing your selected photo. Processing time depends on the device and image."
+        },
+        {
+          "title": "What stays on your device",
+          "body": "The browser opens and corrects your photo locally. The [privacy policy](/privacy/) explains what the site handles separately, such as a message you submit for support."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Compare the same detail",
+      "body": "Move the comparison slider to reveal the original on the left or the correction on the right. Both versions stay aligned, so the slider changes what you see without changing the scale.",
+      "steps": [
+        {
+          "title": "Pick an edge on the subject",
+          "body": "In a soft portrait, try the outline of an eyeglass frame. Move the divider across it by touch, mouse or arrow keys to see whether the transition reads more clearly."
+        },
+        {
+          "title": "Check next to that edge",
+          "body": "Look for bright or dark rims that weren’t there before. Against a pale wall, for instance, a new bright border on a dark shirt can make the edge look less natural."
+        },
+        {
+          "title": "Check a plain patch",
+          "body": "Look at a cheek or a wall near the edge. If a smooth patch now looks grainy, weigh that change against any improvement you see on the subject."
+        },
+        {
+          "title": "Judge at the intended size",
+          "body": "An edit you can spot up close may be hard to see in a small profile picture. Check how the full frame reads at about the size you plan to share."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "Know which blur fits",
+      "body": "The correction is meant for mild defocus, where the subject’s edges are still present but look soft. It processes the whole frame without generating replacement details or changing faces.",
+      "items": [
+        {
+          "title": "Soft focus on a still subject",
+          "body": "Try a slightly fuzzy book cover if you can still make out the strokes of its letters. A title that was never legible is a poor candidate."
+        },
+        {
+          "title": "Motion blur leaves trails",
+          "body": "A moving cyclist may have streaked wheels while the road stays crisp. Camera shake can leave trails on several stationary objects. The correction isn’t designed to undo those trails."
+        },
+        {
+          "title": "A different part is sharp",
+          "body": "In a product shot, the shelf behind the item may be sharp while the label is a smear. Sharpening the shelf edges won’t move the plane of focus onto the label."
+        },
+        {
+          "title": "When accuracy matters",
+          "body": "Don’t infer a letter or number from a corrected photo if you can’t verify it in the source. Use another frame or check the information elsewhere."
+        },
+        {
+          "title": "Keep intentional softness",
+          "body": "A soft background can separate the subject from a busy room. If new texture pulls your eye away from the subject, the original may be the better version."
+        }
+      ]
+    },
+    {
+      "id": "export",
+      "title": "Save the version you prefer",
+      "body": "Use Download image to save a new JPEG at the original pixel dimensions, free and without a watermark or sign-in. The download leaves the source file untouched.",
+      "steps": [
+        {
+          "title": "Check the file size",
+          "body": "The result shows the actual size of the JPEG. A 3,000 by 2,000 pixel image keeps those dimensions, but the new file’s size on disk may differ from the original’s."
+        },
+        {
+          "title": "Find the saved copy",
+          "body": "Look in your browser’s downloads if the JPEG doesn’t appear in your photo gallery. Open it before sharing to confirm you have the version you meant to send."
+        },
+        {
+          "title": "Keep the files distinct",
+          "body": "If your edits and originals live in the same folder, give the saved copy a recognizable name. That makes it easier to return to the untouched photo later."
+        },
+        {
+          "title": "Work through more photos",
+          "body": "You can replace the selected image and correct another one without leaving the page. For the status of batch ZIP export, see [photo correction plans](/pricing/)."
+        }
+      ]
+    },
+    {
+      "id": "return-to-tool",
+      "title": "Try your photo",
+      "body": "Choose a photo to see what changes."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Which frame should I start with if I took several?",
+      "answer": "Start with the frame that best captures the expression or object you wanted. If two frames are otherwise equally good, choose the one with the clearest subject."
+    },
+    {
+      "question": "Should I crop a photo before correcting it?",
+      "answer": "You don’t have to crop anything to start. If you know you need a different crop, make it in your photo app after choosing the version you want to keep."
+    },
+    {
+      "question": "Should I correct a scan that has dust on it?",
+      "answer": "If you can rescan the print, remove dust first. The tool doesn’t remove dust, and it can make small marks more visible when it sharpens the image."
+    },
+    {
+      "question": "What should I include if a file keeps failing?",
+      "answer": "Tell us your device, browser, file format and the message shown via the [support form](/contact/). You don’t need to send the photo itself."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Https Unblurimage AI",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "url": "https://site.example/",
+        "offers": {
+          "@type": "Offer",
+          "price": 0,
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which frame should I start with if I took several?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Start with the frame that best captures the expression or object you wanted. If two frames capture it equally well, use the one with the clearest subject to begin with."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I crop a photo before correcting it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Keep the full frame if you have not decided how you will use it. Make your final crop in your photo app after choosing the version you want to keep."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I correct a scan that has dust on it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Remove the dust at the source if you can rescan the print. A blur correction is not a dust removal tool; small marks may stand out more after an edit."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What should I include if a file keeps failing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tell us your device, browser, file format and the message shown via the support form. You do not need to attach a private photo."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

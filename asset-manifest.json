@@ -1,0 +1,15 @@
+{
+  "available": [
+    "/images/focus-camera-copy.png",
+    "/images/focus-edge.jpg",
+    "/images/movement-trails.jpg",
+    "/images/photo-set.jpg",
+    "/images/vision-manifest.json",
+    "/images/entities/how-you-save.svg",
+    "/images/entities/best-fit.svg",
+    "/images/entities/images-per-job.svg",
+    "/images/entities/monthly-batch-exports.svg",
+    "/images/entities/saved-presets.svg"
+  ],
+  "missing": []
+}
