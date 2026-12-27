@@ -1,0 +1,1020 @@
+{
+  "title": "Sharpen a Photo | Photo Sharpener",
+  "description": "Compare your blurry photo with a locally processed version, then save it at its original size without an account or watermark.",
+  "brandName": "Photo Sharpener",
+  "domain": "localhost",
+  "language": "en",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Photo Sharpener | Sharpen slightly out-of-focus photos",
+      "description": "Sharpen a slightly out-of-focus photo in your browser for free. Compare the result with the original and download a JPEG.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Sharpen a Photo",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "0d7288716607ae6599ae116b35a6831bbf66ae36bfde189eee20134900cfa7f3",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:46d9418e486c4d6bb175428b55e0c34008519ea1fe0cb69d6463f0411bb62d1d",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-04"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Photo Sharpener | Photo sharpening plans",
+      "description": "Compare Free, Plus and Pro for occasional photo correction or repeat batch work.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "42b95572b28e7058bfd9d401289d2e28e299423c802ad1c27e96e0b996023904",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:e3495b21968fe00d8442b2ac6156dff6862c184241879c3860f8281c1ee07b3d",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-04"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Photo Sharpener | Contact Support — Photo tool support",
+      "description": "Report a photo correction, export, or billing issue and find out what to include so the owner can investigate.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact Support",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "785b6f8e67bfaf4ed2b714760a85d4453adfd74a68e7641fe55373cae2907194",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:7a0217fe702847c4eff88aa068768ba3fc242e705e4d1ecfcc47bd7e011a8ae8",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-04"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Photo Sharpener | Privacy Policy — Photo tool privacy",
+      "description": "Read where photo correction happens and how information you provide for support or billing is used.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy Policy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "d2619c6a4e7961d89b7571151da46bbf7f96ed4e35644b71aaf88cf5a6407955",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:b5f2e9af2d90799261ed3186f0113e2db0e48890d4aac79c62903fc692d3d274",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-04"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Photo Sharpener | Terms of Use — Photo tool terms",
+      "description": "Read the rules for using the photo tool and what to check before using a corrected photo.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms of Use",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "f039ed9aad20b232f726b60198cf13a689a55c60f842f7aa35835ee62d874967",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:902f2c4e7285d8c09fa3f31dfbc1b9527d08c9811f18a4917d9bd3929b2bddb1",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-04"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Photo Sharpener | Refunds and Cancellation",
+      "description": "Find out how to stop a subscription renewal or ask the owner to review a charge.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Photo Sharpener | Refunds and Cancellation",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "5736d01b093f3f9fd9a474828277396e939fad167e78f406ac1e77c362854d6c",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:dc7ff407d62dd7b0950c0509c8491b526a11ec66d8ca7c0435451bbcbf7a7f02",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-04"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Photo correction plans",
+      "href": "/pricing/"
+    },
+    {
+      "label": "Sharpen a photo",
+      "href": "/"
+    }
+  ],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+    "background": "#f2f4f2",
+    "surface": "#ffffff",
+    "text": "#232a2b",
+    "accent": "#8b1644",
+    "font": "Onest, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "heroComposition": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "dataDisplay": "",
+    "iconLanguage": "",
+    "sectionSequence": [
+      "tool",
+      "comparison",
+      "limits",
+      "export",
+      "return-to-tool"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "",
+      "",
+      ""
+    ],
+    "typeScale": 1.34,
+    "headingWeight": 650,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#f2f4f2",
+      "surface": "#ffffff",
+      "text": "#232a2b",
+      "accent": "#8b1644",
+      "secondary": "#591431",
+      "gradient": {
+        "angle": 150,
+        "from": "#e6d9dd",
+        "to": "#d3b1be"
+      },
+      "font": "Onest, sans-serif",
+      "headingFont": "Manrope, sans-serif"
+    },
+    "variantDefaults": {
+      "tool": ""
+    },
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 0.9,
+        "group": 1,
+        "section": 1.2
+      },
+      "displayFloorBoost": 1.1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.9,
+        "distance": 0.7,
+        "ease": "ease-out"
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Soft focus, same photo",
+      "lede": "Correct mild focus blur on your device and compare the result with your original before saving."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "stack",
+          "variant": "莓红校片场",
+          "children": [
+            {
+              "type": "hero",
+              "emphasis": "lead"
+            },
+            {
+              "type": "tool",
+              "variant": "原图接管右侧校片位，手机操作优先",
+              "source": "tool",
+              "capability": "correct-photo"
+            },
+            {
+              "type": "group",
+              "variant": "默认折叠，授权后取代单张工作面",
+              "children": [
+                {
+                  "type": "tool",
+                  "capability": "correct-batch"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "collapse": "stack",
+          "children": [
+            {
+              "type": "steps",
+              "source": "comparison",
+              "span": 7
+            },
+            {
+              "type": "media",
+              "source": "comparison",
+              "span": 5
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "children": [
+            {
+              "type": "prose",
+              "source": "limits"
+            },
+            {
+              "type": "media",
+              "source": "limits"
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "source": "export"
+        },
+        {
+          "type": "faq"
+        },
+        {
+          "type": "actions",
+          "variant": "最后一项回到 #tool",
+          "source": "return-to-tool"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "variant": "莓红校片场",
+            "children": [
+              {
+                "type": "hero",
+                "emphasis": "lead"
+              },
+              {
+                "type": "tool",
+                "variant": "原图接管右侧校片位，手机操作优先",
+                "source": "tool",
+                "capability": "correct-photo"
+              },
+              {
+                "type": "group",
+                "variant": "默认折叠，授权后取代单张工作面",
+                "children": [
+                  {
+                    "type": "tool",
+                    "capability": "correct-batch"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "collapse": "stack",
+            "children": [
+              {
+                "type": "steps",
+                "source": "comparison",
+                "span": 7
+              },
+              {
+                "type": "media",
+                "source": "comparison",
+                "span": 5
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "prose",
+                "source": "limits"
+              },
+              {
+                "type": "media",
+                "source": "limits"
+              }
+            ]
+          },
+          {
+            "type": "steps",
+            "source": "export"
+          },
+          {
+            "type": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "返回 #tool",
+            "source": "return-to-tool"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "cards",
+            "variant": "免费、推荐 Plus、Pro 并排，月年切换",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "source": "comparison",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "prose",
+            "source": "trust"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "row",
+            "collapse": "stack",
+            "children": [
+              {
+                "type": "actions",
+                "variant": "原生支持消息表单及送达状态",
+                "span": 6
+              },
+              {
+                "type": "stack",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "photo-issues"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "billing-questions"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "other-requests"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "operator"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "photo-data"
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "prose",
+                "source": "messages"
+              },
+              {
+                "type": "prose",
+                "source": "billing"
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "privacy-requests"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "photo-rights"
+              },
+              {
+                "type": "prose",
+                "source": "result-limits"
+              },
+              {
+                "type": "prose",
+                "source": "plan-terms"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "steps",
+            "source": "cancel-renewal"
+          },
+          {
+            "type": "prose",
+            "source": "refund-request"
+          },
+          {
+            "type": "prose",
+            "source": "refund-review"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "correct-photo",
+      "title": "Correct a photo",
+      "jtbd": "Apply non-generative mild-defocus correction to a selected JPG, PNG, or WebP photo on the device, then show a synchronized before-and-after comparison and export the corrected photo at its original dimensions.",
+      "inputs": [
+        {
+          "id": "photo",
+          "kind": "file",
+          "label": "Choose a photo",
+          "required": true,
+          "typical": {
+            "kind": "photo",
+            "profile": "A 12 MP phone JPEG, 3–6 MB, or static PNG or WebP"
+          }
+        }
+      ],
+      "output": {
+        "label": "Corrected photo",
+        "description": "Render original and corrected with a synchronized [data-compare] range and Download image; preserve original dimensions."
+      },
+      "acceptance": [
+        {
+          "id": "same-size-download",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "32 × 24"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-tool-output]",
+              "attr": "data-state",
+              "value": "success",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-output]",
+              "contains": "32 × 24"
+            },
+            {
+              "do": "click",
+              "target": "[data-compare]"
+            },
+            {
+              "do": "press",
+              "key": "ArrowLeft"
+            },
+            {
+              "do": "download",
+              "target": "Download image",
+              "minBytes": 100,
+              "type": "jpg"
+            }
+          ],
+          "files": {
+            "photo": {
+              "name": "soft-edge.png",
+              "mimeType": "image/png",
+              "base64": "iVBORw0KGgoAAAANSUhEUgAAACAAAAAYCAYAAACbU/80AAABpElEQVR4AayQIU4FQRBEt/4lkDgUCkWCIMEgUeAwJEgEDgGeBA5A4ACEIDEoBOorJB5DguAMTVWzs+n0XzGid7OpzPak61Ut1rY3rOdb3920rYMd2zvet8OzIzu9PLGLm3O7vr+yh6dbe369s7flo318vtjX97v9/C67vsXQ+QAYjC8w6jCjZvzL/9TOtUM3gHEpuH5FI1SDo5YDAP/JAGo0zVCaE7YcwJOPy70JQcg8aptTywGAmeTRXDBM7nDUcgBvIJm4mSAyHM/lAAAbYDKAGk0zlOa8Vw7gDYzLp+QyF0zTNqeWAwAzyaO5IJjc4ajlAN5AMnEzQWQ4nssBADbAZAA1mmYozXmvHMAbGJdPyWUumKZtTi0HAGaSR3NBMLnDUcsBvIFk4maCyHA8lwMAbIDJAGo0zVCa8145gDcwLp+Sy1wwTducWg4AzCSP5oJgcoejlgN4A8nEzQSR4XguBwDYAJMB1GiaoTTnvXIAb2BcPiWXuWCatjm1HACYSR7NBcHkDkctB/AGkombCSLD8VwOALABJgOo0TRDac57vQB/AAAA//++HeGWAAAABklEQVQDAFbhqlDPp4QQAAAAAElFTkSuQmCC"
+            }
+          }
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "浏览器工作线程修正，照片及文件名不外发。"
+    },
+    {
+      "id": "correct-batch",
+      "title": "Correct a photo set",
+      "jtbd": "Apply the same local mild-defocus correction to a subscriber's selected set of JPG, PNG, or WebP photos, show per-photo previews, and export authorized full-size results together in one ZIP.",
+      "inputs": [
+        {
+          "id": "photos",
+          "kind": "file",
+          "label": "Choose photos",
+          "required": true,
+          "multiple": true,
+          "typical": {
+            "kind": "photo",
+            "profile": "A set of 2–10 phone or product photos, typically 12 MP JPEGs with static PNG and WebP"
+          }
+        }
+      ],
+      "output": {
+        "label": "Batch previews and ZIP",
+        "description": "Start from a verified paid test account with Batch photos already open; inspect buttons [data-batch-preview] and authorized Export ZIP. Public sales remain closed until enabled."
+      },
+      "acceptance": [
+        {
+          "id": "authorized-zip",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "32 × 24"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-tool-output]",
+              "attr": "data-state",
+              "value": "success",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "assert-count",
+              "target": "[data-batch-preview]",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "do": "click",
+              "target": "[data-batch-preview]",
+              "nth": 1
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-output]",
+              "contains": "32 × 24"
+            },
+            {
+              "do": "download",
+              "target": "Export ZIP",
+              "minBytes": 200,
+              "type": "zip"
+            }
+          ],
+          "files": {
+            "photos": {
+              "name": "soft-edge.png",
+              "mimeType": "image/png",
+              "base64": "iVBORw0KGgoAAAANSUhEUgAAACAAAAAYCAYAAACbU/80AAABpElEQVR4AayQIU4FQRBEt/4lkDgUCkWCIMEgUeAwJEgEDgGeBA5A4ACEIDEoBOorJB5DguAMTVWzs+n0XzGid7OpzPak61Ut1rY3rOdb3920rYMd2zvet8OzIzu9PLGLm3O7vr+yh6dbe369s7flo318vtjX97v9/C67vsXQ+QAYjC8w6jCjZvzL/9TOtUM3gHEpuH5FI1SDo5YDAP/JAGo0zVCaE7YcwJOPy70JQcg8aptTywGAmeTRXDBM7nDUcgBvIJm4mSAyHM/lAAAbYDKAGk0zlOa8Vw7gDYzLp+QyF0zTNqeWAwAzyaO5IJjc4ajlAN5AMnEzQWQ4nssBADbAZAA1mmYozXmvHMAbGJdPyWUumKZtTi0HAGaSR3NBMLnDUcsBvIFk4maCyHA8lwMAbIDJAGo0zVCa8145gDcwLp+Sy1wwTducWg4AzCSP5oJgcoejlgN4A8nEzQSR4XguBwDYAJMB1GiaoTTnvXIAb2BcPiWXuWCatjm1HACYSR7NBcHkDkctB/AGkombCSLD8VwOALABJgOo0TRDac57vQB/AAAA//++HeGWAAAABklEQVQDAFbhqlDPp4QQAAAAAElFTkSuQmCC"
+            }
+          }
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "照片、文件名和打包均留在设备；仅账户与张数凭证服务端核验。"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Apply non-generative mild-defocus correction to a selected JPG, PNG, or WebP photo on the device, then show a synchronized before-and-after comparison and export the corrected photo at its original dimensions.",
+      "Apply the same local mild-defocus correction to a subscriber's selected set of JPG, PNG, or WebP photos, show per-photo previews, and export authorized full-size results together in one ZIP."
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "592bb214060a1c997953b2bf727c264079a2d4f7d3b7d6a084bb2ca23a20d0e8",
+  "assetPlan": [
+    {
+      "path": "/images/focus-camera-copy.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "A portrait with eyeglass frames",
+      "source": "https://images.pexels.com/photos/30372403/pexels-photo-30372403.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/young-woman-smiling-outdoors-in-sunlight-30372403/",
+      "license": "pexels-license",
+      "attribution": "Büşranur Aydın via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": ""
+    },
+    {
+      "path": "/images/focus-edge.jpg",
+      "subject": "",
+      "purpose": "",
+      "alt": "Close view of an eyeglass frame next to skin",
+      "source": "https://images.pexels.com/photos/10681650/pexels-photo-10681650.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/close-up-shot-of-a-woman-wearing-eyeglasses-10681650/",
+      "license": "pexels-license",
+      "attribution": "Eugene Laszczewski via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "comparison",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": ""
+    },
+    {
+      "path": "/images/movement-trails.jpg",
+      "subject": "",
+      "purpose": "",
+      "alt": "A cyclist photographed with visible motion blur",
+      "source": "https://images.pexels.com/photos/10545425/pexels-photo-10545425.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/a-biker-in-an-orange-jacket-10545425/",
+      "license": "pexels-license",
+      "attribution": "kevin grieve via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "limits",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": ""
+    },
+    {
+      "path": "/images/photo-set.jpg",
+      "subject": "",
+      "purpose": "",
+      "alt": "Hands sorting a set of printed photographs",
+      "source": "https://images.pexels.com/photos/7545422/pexels-photo-7545422.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/person-holding-old-photos-7545422/",
+      "license": "pexels-license",
+      "attribution": "SHVETS production via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "export",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": ""
+    },
+    {
+      "path": "/images/entities/how-you-save.svg",
+      "subject": "How you save",
+      "purpose": "",
+      "alt": "How you save",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "how-you-save",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/best-fit.svg",
+      "subject": "Best fit",
+      "purpose": "",
+      "alt": "Best fit",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "best-fit",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/images-per-job.svg",
+      "subject": "Images per job",
+      "purpose": "",
+      "alt": "Images per job",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "images-per-job",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/monthly-batch-exports.svg",
+      "subject": "Monthly batch exports",
+      "purpose": "",
+      "alt": "Monthly batch exports",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "monthly-batch-exports",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/saved-presets.svg",
+      "subject": "Saved presets",
+      "purpose": "",
+      "alt": "Saved presets",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "saved-presets",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": ":root{--background:#F2F4F2;--surface:#FFFFFF;--text:#232A2B;--accent:#8B1644;--secondary:#591431;--edge:#586362;--display:Manrope,sans-serif;--body:Onest,sans-serif;--container:1200px;--radius:14px;--control-radius:8px;--section-space:64px;--gutter:32px}*{box-sizing:border-box}html{color:var(--text);background:var(--background)}body{margin:0;font:16px/1.55 var(--body)}h1,h2,h3{font-family:var(--display);font-weight:650;line-height:1.1;letter-spacing:-.035em;text-wrap:balance}h1{font-size:64px}h2{font-size:36px}h3{font-size:24px}.lead{text-wrap:balance}p,li,figcaption{text-wrap:pretty;overflow-wrap:anywhere}p{max-width:72ch}small,figcaption{font-size:14px}.container{width:min(var(--container),calc(100% - 2 * var(--gutter)));margin-inline:auto}.stage{background:var(--secondary);color:white}.bench{background:var(--background);color:var(--text);border-radius:var(--radius);padding:24px}.primary,.secondary{min-height:48px;border-radius:var(--control-radius);padding:8px 20px;font:inherit;font-weight:650;cursor:pointer}.primary{background:var(--accent);color:white;border:2px solid transparent}.primary:hover{background:#741238}.primary:active{background:#591431}.primary:disabled,.primary[aria-disabled=true]{background:#E3CAD4;color:#591431}.secondary,input:not([type=range]),select,textarea,.drop-zone{border:2px solid var(--edge);border-radius:var(--control-radius)}.secondary{background:white;color:var(--text)}.secondary:hover,.drop-zone:hover{background:#DEE7E3}.secondary:active,.drop-zone:active{background:#C9D6D0}.secondary:disabled,select:disabled,input:disabled,textarea:disabled{background:#E4E8E5;color:#586362}input:not([type=range]),select,textarea{min-height:44px;background:white;color:var(--text);font:inherit;padding:8px 12px}select{appearance:none;padding-inline-end:38px}.select-wrap{position:relative}.select-wrap::after{content:'';position:absolute;inset-inline-end:14px;top:16px;width:8px;height:8px;border:solid var(--edge);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}input:hover,select:hover,textarea:hover,.drop-zone.drag-over{border-color:var(--accent)}.drop-zone{border-style:dashed}.drop-zone.drag-over{background:#F1DDE5}.compare-range{appearance:none;display:block;height:44px;width:100%;margin:0;background:transparent;cursor:ew-resize}.compare-range::-webkit-slider-runnable-track{height:4px;background:var(--edge)}.compare-range::-moz-range-track{height:4px;background:var(--edge)}.compare-range::-webkit-slider-thumb{appearance:none;width:24px;height:24px;margin-top:-10px;border:2px solid white;border-radius:50%;background:var(--accent)}.compare-range::-moz-range-thumb{width:20px;height:20px;border:2px solid white;border-radius:50%;background:var(--accent)}.compare-range:hover::-webkit-slider-thumb{background:#741238}.compare-range:hover::-moz-range-thumb{background:#741238}.compare-range:active::-webkit-slider-thumb{background:#591431;border-width:4px}.compare-range:active::-moz-range-thumb{background:#591431;outline:2px solid #591431}.compare-range:disabled{opacity:.6;cursor:default}.job-progress{height:10px;border:2px solid var(--edge);border-radius:8px;background:white;overflow:hidden}.job-progress-fill{height:100%;background:var(--accent);transition:width 120ms ease-out}[data-state=success] .result-image,[data-state=result] .result-image{animation:photo-arrival 160ms ease-out both}@keyframes photo-arrival{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}a:hover{color:#741238}.stage a:hover{color:#F5D6E3}:focus-visible{outline:3px solid #232A2B;outline-offset:3px;box-shadow:0 0 0 2px white}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:12px;text-align:left;border-bottom:1px solid #B7C3BE}@media(max-width:700px){:root{--gutter:16px;--section-space:48px}h1{font-size:40px}.bench{padding:16px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "correct-photo",
+      "correct-batch"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [],
+  "ogImage": "/images/focus-camera-copy.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "Photo correction",
+      "links": [
+        {
+          "label": "Sharpen a photo",
+          "href": "/"
+        },
+        {
+          "label": "Photo correction plans",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Help and policies",
+      "links": [
+        {
+          "label": "Contact support",
+          "href": "/contact/"
+        },
+        {
+          "label": "Privacy policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of use",
+          "href": "/terms/"
+        },
+        {
+          "label": "Refunds and cancellation",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Photos are processed on your device.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "live_payment_keys"
+    ],
+    "reviewPricing": true
+  }
+}
