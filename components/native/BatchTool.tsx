@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { correctPhoto, openPhoto, photoAccept } from '@/lib/photo-correction';
+import { WorkerLoadError, correctPhoto, openPhoto, photoAccept } from '@/lib/photo-correction';
 import { makeBatchArchive } from '@/lib/batch-archive';
 import type { batchStrings } from '@/lib/ui-strings';
 
@@ -12,6 +12,7 @@ type Result = { name: string; blob: Blob; url: string; width: number; height: nu
 export default function BatchTool({ t }: { t: typeof batchStrings }) {
   const [files, setFiles] = useState<File[]>([]);
   const [results, setResults] = useState<Result[]>([]);
+  const confirmedZip = useRef<Blob | null>(null);
   const [batchSize, setBatchSize] = useState(0);
   const [sampleResult, setSampleResult] = useState(false);
   const [selected, select] = useState(0);
@@ -24,13 +25,26 @@ export default function BatchTool({ t }: { t: typeof batchStrings }) {
   useEffect(() => () => job.current?.abort(), []);
   const ready = files.length >= 2 && files.length <= 25;
 
+  useEffect(() => {
+    function revealSample() {
+      if (location.hash !== '#sample-set') return;
+      const button = document.getElementById('sample-set');
+      const panel = button?.closest('details');
+      if (panel) panel.open = true;
+      button?.scrollIntoView({block: 'center'});
+    }
+    revealSample();
+    window.addEventListener('hashchange', revealSample);
+    return () => window.removeEventListener('hashchange', revealSample);
+  }, []);
+
   async function run(sample = false) {
     if (job.current) return;
     if (!sample && !ready) { input.current?.focus(); setError(t.choose); return; }
     const controller = new AbortController();
     job.current = controller;
     setBatchSize(sample ? samples.length : files.length);
-    setPhase('working'); setError(''); setResults([]); select(0); setProgress(0);
+    setPhase('working'); setError(''); setProgress(0);
     const output: Result[] = [];
     try {
       let batch = files;
@@ -61,10 +75,12 @@ export default function BatchTool({ t }: { t: typeof batchStrings }) {
         } finally { URL.revokeObjectURL(photo.url); }
       }
       setSampleResult(sample);
+      select(0);
+      confirmedZip.current = null;
       setResults(output);
-    } catch {
+    } catch (error) {
       output.forEach(result => URL.revokeObjectURL(result.url));
-      if (!controller.signal.aborted) setError(t.failed);
+      if (!controller.signal.aborted) setError(error instanceof WorkerLoadError ? error.message : t.failed);
     } finally { job.current = null; setPhase('idle'); }
   }
 
@@ -78,9 +94,9 @@ export default function BatchTool({ t }: { t: typeof batchStrings }) {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ action, request_id, count: results.length }),
     });
-    let release = !sampleResult;
+    let release = !sampleResult && !confirmedZip.current;
     try {
-      if (!sampleResult) {
+      if (release) {
         const reservation = await action('reserve');
         if (!reservation.ok) {
           release = reservation.status >= 500;
@@ -89,9 +105,10 @@ export default function BatchTool({ t }: { t: typeof batchStrings }) {
         }
       }
       controller.signal.throwIfAborted();
-      const blob = await makeBatchArchive(results);
+      const blob = confirmedZip.current ?? await makeBatchArchive(results);
       controller.signal.throwIfAborted();
-      if (!sampleResult && !(await action('confirm')).ok) throw new Error();
+      if (release && !(await action('confirm')).ok) throw new Error();
+      if (!sampleResult) confirmedZip.current = blob;
       release = false;
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
@@ -111,13 +128,13 @@ export default function BatchTool({ t }: { t: typeof batchStrings }) {
     <div className="batch-controls">
       <label htmlFor="batch-photos">{t.choose}</label>
       <input ref={input} id="batch-photos" type="file" name="photos" data-tool-input="photos" multiple accept={photoAccept} disabled={phase !== 'idle'} onChange={event => {
-        setFiles(Array.from(event.currentTarget.files ?? [])); setResults([]); select(0); setError('');
+        setFiles(Array.from(event.currentTarget.files ?? [])); setError('');
       }} />
       <button className="primary" type="button" data-tool-primary aria-disabled={!ready || phase !== 'idle'} onClick={() => void run()}>{phase === 'working' ? t.working : ready ? t.start : t.choose}</button>
       {phase === 'working' && <><progress aria-label={t.working} value={progress} max={batchSize} /><button className="pick" type="button" onClick={() => job.current?.abort()}>{t.cancel}</button></>}
     </div>
     <div>
-      <button className="quiet sample-action" type="button" data-shipsite-example disabled={phase !== 'idle'} onClick={() => void run(true)}>Try a sample set</button>
+      <button className="quiet sample-action" type="button" id="sample-set" data-shipsite-example disabled={phase !== 'idle'} onClick={() => void run(true)}>Try a sample set</button>
       <small data-shipsite-example-credit>
         <a href="https://www.flickr.com/photos/edwinland/127085104/">&ldquo;Bottles at a bar&rdquo;</a> by Edwin Land, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>;{' '}
         <a href="https://scikit-image.org/docs/0.24.x/api/skimage.data.html#skimage.data.astronaut">Eileen Collins</a> by NASA, public{' '}domain (softened for this example).
@@ -126,11 +143,13 @@ export default function BatchTool({ t }: { t: typeof batchStrings }) {
     <div data-tool-output data-state={result ? 'success' : phase === 'working' ? 'working' : error ? 'error' : 'empty'}>
       {error && !result && <p role="status">{error}</p>}
       {result && <div className="batch-result">
+        <p>{sampleResult ? 'Sample ZIP · These two demo photos only' : 'Last processed batch'}</p>
         <div className="batch-previews">{results.map((item, i) => <button key={item.url} className="pick" type="button" data-batch-preview aria-pressed={selected === i} onClick={() => select(i)}>{item.name}</button>)}</div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={result.url} alt={`${t.preview}: ${result.name}`} />
         <p>{result.width} × {result.height} px</p>
         <button className="primary" type="button" disabled={phase !== 'idle'} aria-busy={phase === 'export'} onClick={() => void download()}>{phase === 'export' ? t.packing : t.download}</button>
+        {!sampleResult && <a href="/contact/">Share feedback on your batch (optional)</a>}
         {error && <p role="status">{error}</p>}
       </div>}
     </div>

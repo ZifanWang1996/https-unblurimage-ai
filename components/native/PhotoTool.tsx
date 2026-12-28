@@ -1,4 +1,5 @@
 'use client';
+import { WorkerLoadError } from '@/lib/photo-correction';
 import { useEffect, useRef, useState } from 'react';
 import { photoOperation, runPhotoOperation } from '@/lib/capabilities';
 import { openPhoto, PhotoError, photoAccept, type OpenPhoto, type CorrectionStage } from '@/lib/photo-correction';
@@ -12,7 +13,8 @@ export function PhotoTool({ t }: { t: UiStrings }) {
   const selection = useRef(0);
   const [photo, setPhoto] = useState<OpenPhoto>();
   const [sampleSelected, setSampleSelected] = useState(false);
-  const [result, setResult] = useState<{url:string; bytes:number}>();
+  const [saved, setResult] = useState<{url:string; bytes:number; sourceUrl:string}>();
+  const result = saved?.sourceUrl === photo?.url ? saved : undefined;
   const [stage, setStage] = useState<CorrectionStage>();
   const [phase, setPhase] = useState<'idle'|'reading'|'working'>('idle');
   const [error, setError] = useState('');
@@ -20,7 +22,7 @@ export function PhotoTool({ t }: { t: UiStrings }) {
   const [drag, setDrag] = useState(false);
   const [split, setSplit] = useState(50);
   useEffect(() => () => { if (photo) URL.revokeObjectURL(photo.url); }, [photo]);
-  useEffect(() => () => { if (result) URL.revokeObjectURL(result.url); }, [result]);
+  useEffect(() => () => { if (saved) URL.revokeObjectURL(saved.url); }, [saved]);
   useEffect(() => () => { selection.current++; job.current?.abort(); }, []);
 
   const report = useRef<Record<string, string | number> | undefined>(undefined);
@@ -44,7 +46,7 @@ export function PhotoTool({ t }: { t: UiStrings }) {
       const next = await openPhoto(typeof file === 'function' ? await file() : file);
       if (id !== selection.current) { URL.revokeObjectURL(next.url); return; }
       finishReport('another');
-      setPhoto(next); setSampleSelected(autoRun); setResult(undefined); setSplit(50);
+      setPhoto(next); setSampleSelected(autoRun); setSplit(50);
       if (autoRun) await run(next);
     } catch (e) {
       if (id === selection.current) setError(t[e instanceof PhotoError ? e.code : 'decode']);
@@ -66,13 +68,13 @@ export function PhotoTool({ t }: { t: UiStrings }) {
     try {
       const blob = await runPhotoOperation(source, controller.signal, setStage);
       if (!controller.signal.aborted) {
-        setResult({url: URL.createObjectURL(blob), bytes: blob.size});
+        setResult({sourceUrl: source.url, url: URL.createObjectURL(blob), bytes: blob.size});
         outcome = 'ok';
         track('task_complete', info);
       }
-    } catch {
+    } catch (error) {
       if (!controller.signal.aborted) {
-        setError(t.process);
+        setError(error instanceof WorkerLoadError ? error.message : t.process);
         outcome = 'error';
         track('task_error', { ...info, reason: 'processing_failed' });
       }
@@ -109,6 +111,8 @@ export function PhotoTool({ t }: { t: UiStrings }) {
           return new File([await response.blob()], 'bottles-at-a-bar.jpg', { type: 'image/jpeg' });
         }, true)}>{t.trySample}</button>
       </>}
+      {saved && !result && <a href={saved.url} download="corrected-photo.jpg">Save previous JPEG</a>}
+      {result && !sampleSelected && phase === 'idle' && <a href="/contact/">Share feedback on your result (optional)</a>}
       {(sampleSelected || (!photo && phase === 'idle')) && <small data-shipsite-example-credit><a href="https://www.flickr.com/photos/edwinland/127085104/">{t.sampleTitle}</a>{t.sampleAuthor} <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>{t.sampleChanges}</small>}
       {notice && <small role="status">{notice}</small>}
       {result && <small>JPEG, {dimensions}, {result.bytes.toLocaleString()} B</small>}

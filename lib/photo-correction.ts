@@ -63,9 +63,10 @@ export function correctPhoto(photo: OpenPhoto, signal: AbortSignal, update: (sta
           if (!context) return fail();
           context.drawImage(image, 0, 0);
           const pixels = context.getImageData(0, 0, width, height).data;
-          worker = new Worker('/photo-correction-worker.mjs', { type: 'module' });
+          try { worker = new Worker('/photo-correction-worker.mjs', { type: 'module' }); }
+          catch { finish(new WorkerLoadError()); return; }
           const start = performance.now();
-          worker.onerror = fail;
+          worker.onerror = event => event.message ? fail() : finish(new WorkerLoadError());
           worker.onmessageerror = fail;
           worker.onmessage = ({ data }) => {
             try {
@@ -91,4 +92,8 @@ export function correctPhoto(photo: OpenPhoto, signal: AbortSignal, update: (sta
       });
     });
   });
+}
+
+export class WorkerLoadError extends Error {
+  constructor() { super('The photo processing script could not load. Check your connection and try again.'); }
 }
