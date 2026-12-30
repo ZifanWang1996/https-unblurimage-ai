@@ -2,7 +2,7 @@
   "title": "Photo Sharpener | Sharpen slightly out-of-focus photos",
   "description": "Sharpen a slightly out-of-focus photo in your browser for free. Compare the result with the original and download a JPEG.",
   "h1": "Sharpen a slightly out-of-focus photo",
-  "heroText": "Free, on-device sharpening for mild blur. No upload or account needed.",
+  "heroText": "Free, on-device sharpening for mild blur.",
   "ctas": [
     {
       "label": "Choose a photo",
@@ -27,10 +27,40 @@
         {
           "title": "While it works",
           "body": "Leave the tab open while the progress bar advances. You can cancel the correction without losing your selected photo. Processing time depends on the device and image."
+        }
+      ]
+    },
+    {
+      "id": "photo-privacy",
+      "title": "What stays on your device",
+      "body": "You can sharpen a photo without uploading it or creating an account. With on-device photo sharpening, your browser reads the original photo, adjusts the edges and creates the new JPEG on your device.",
+      "items": [
+        {
+          "title": "What the site receives",
+          "body": "The page still makes network requests. An anonymous processing summary can include the image format, megapixel count, processing time and whether the correction succeeded. It doesn’t contain your photo or its filename."
         },
         {
-          "title": "What stays on your device",
-          "body": "The browser opens and corrects your photo locally. The [privacy policy](/privacy/) explains what the site handles separately, such as a message you submit for support."
+          "title": "What you send separately",
+          "body": "If you contact support, the site stores your message and reply email. See the [privacy policy](/privacy/) for details on photo tool privacy and how the live site counts page views and clicks."
+        }
+      ]
+    },
+    {
+      "id": "sample-check",
+      "title": "Check with the sample photo",
+      "body": "You can check both the result and the network traffic with Edwin Land’s Bottles at a Bar (CC BY 2.0) before choosing a photo of your own.",
+      "steps": [
+        {
+          "title": "Watch the sample load",
+          "body": "Open your browser’s developer tools, select Network and reload this page. Look for bottles-at-a-bar.jpg. That GET request downloads the public sample for the preview. Your browser may reuse a cached copy."
+        },
+        {
+          "title": "Compare a bottle edge",
+          "body": "Return to the [single-photo tool](#tool) and select Try a sample photo. Sharpening starts automatically. Move the divider across a bottle to compare the original on the left with the result on the right."
+        },
+        {
+          "title": "Inspect what goes out",
+          "body": "Choose Download image, then look for POST requests named events in Network. Open the Payload tab and find the tool_job summary. You’ll see values such as jpg and the processing time in milliseconds, not an attached image or its name."
         }
       ]
     },
