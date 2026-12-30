@@ -1,3 +1,5 @@
+import verificationSettings from "../lib/site-config.json";
+import { ProductionAnalytics } from "./ProductionAnalytics";
 import { SiteEvents } from "@/components/SiteEvents";
 import type { Route, SiteConfig, SiteLocale } from "../lib/site-config";
 import { absoluteSiteUrl, hreflangAlternates, isPreviewDeployment, localeNav, localeNavGroups, localeNavMore, normalizeRoutePath, ogLocaleFor } from "../lib/site-config";
@@ -380,6 +382,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
             (generateMetadata, same fallback chain as pageTitle/pageDescription);
             emitting them here too doubled every one of them (2026-10-10). */}
         <meta name="shipsite-version" content={deployedVersionId} />
+        {route.path === "/" && /^[A-Za-z0-9_-]{8,200}$/.test((verificationSettings as {googleSiteVerification?: string}).googleSiteVerification || "") ? <meta name="google-site-verification" content={(verificationSettings as {googleSiteVerification?: string}).googleSiteVerification} /> : null}
         <link rel="canonical" href={canonical} />
         {alternates.map((alt) => <link key={alt.hrefLang} rel="alternate" hrefLang={alt.hrefLang} href={alt.href} />)}
         <meta name="robots" content={preview ? "noindex, nofollow" : route.index ? "index, follow" : "noindex, follow"} />
@@ -419,8 +422,10 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
             notice, sign-in, checkout, analytics and ads are the site's own
             code (owner 2026-11-20); QA measures each outcome. */}
         <SiteEvents />
+        <ProductionAnalytics />
         {NativeInterior ? <NativeInterior route={route} content={content} config={pageConfig(renderConfig)} /> : null}
       </body>
     </html>
   );
 }
+
