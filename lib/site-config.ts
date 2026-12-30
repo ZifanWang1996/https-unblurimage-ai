@@ -222,12 +222,15 @@ export function siteOrigin(): string {
   const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
   if (configured) {
     try {
-      return new URL(configured).origin;
+      const u = new URL(configured);
+      if (u.protocol === "https:" && u.hostname !== "localhost" && !u.hostname.endsWith(".localhost") && !/^(?:127\.|\[::1\])/.test(u.hostname)) return u.origin;
     } catch {
       // Fall through to the contract domain when the build-time override is invalid.
     }
   }
-  return `https://${siteConfig.domain}`;
+  const domain = siteConfig.domain?.trim();
+  if (domain && domain !== "localhost" && !domain.endsWith(".localhost") && !/^(?:127\.|\[::1\])/.test(domain)) return `https://${domain}`;
+  return isPreviewDeployment() ? "https://shipsite-site-prj-c51b9f45-dea-https-unblurima-preview.zifanwang96.workers.dev" : "https://shipsite-site-prj-c51b9f45-dea-https-unblurima.zifanwang96.workers.dev";
 }
 
 /** Preview workers.dev builds must never look indexable. Production is the
@@ -429,3 +432,4 @@ export function localeNavGroups(locale: SiteLocale): { label: string; items: { l
 export function localeNavMore(locale: SiteLocale): { label: string; href: string }[] {
   return projectNav(locale, siteConfig.navMore ?? []);
 }
+
