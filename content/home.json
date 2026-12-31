@@ -91,8 +91,8 @@
     },
     {
       "id": "comparison",
-      "title": "Compare the same detail",
-      "body": "Move the comparison slider to reveal the original on the left or the correction on the right. Both versions stay aligned, so the slider changes what you see without changing the scale.",
+      "title": "How can I tell if a photo is over-sharpened?",
+      "body": "Move the divider across a dark edge against a light background. If you see a thin white outline only on the corrected side, you have found a sharpening halo. Check a flat area next. If smooth skin or sky looks gritty, keep the original or try a gentler correction.",
       "steps": [
         {
           "title": "Pick an edge on the subject",
