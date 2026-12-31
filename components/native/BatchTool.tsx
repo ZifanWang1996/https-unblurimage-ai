@@ -143,7 +143,7 @@ export default function BatchTool({ t }: { t: typeof batchStrings }) {
     <div data-tool-output data-state={result ? 'success' : phase === 'working' ? 'working' : error ? 'error' : 'empty'}>
       {error && !result && <p role="status">{error}</p>}
       {result && <div className="batch-result">
-        <p>{sampleResult ? 'Sample ZIP · These two demo photos only' : 'Last processed batch'}</p>
+        <p>{sampleResult ? 'Sample ZIP · These two demo photos only. Unzip and compare each copy with its original sample at 100% zoom in the same viewer. Match the outline of a bottle neck in the bar photo and the curve of an upper eyelid in the softened portrait. For each photo, keep the sharpened copy only if that edge looks clearer without halos or added grain. Otherwise, keep that original.' : 'Last processed batch'}</p>
         <div className="batch-previews">{results.map((item, i) => <button key={item.url} className="pick" type="button" data-batch-preview aria-pressed={selected === i} onClick={() => select(i)}>{item.name}</button>)}</div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={result.url} alt={`${t.preview}: ${result.name}`} />
